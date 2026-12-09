@@ -1,0 +1,12 @@
+.artists-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.artists-filter {
+  width: 260px;
+  max-width: 100%;
+}

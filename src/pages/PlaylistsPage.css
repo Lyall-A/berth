@@ -1,0 +1,63 @@
+.playlist-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.playlist-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px;
+  min-width: 0;
+}
+
+.playlist-card-main .cover-art {
+  border-radius: var(--radius-sm);
+}
+
+.playlist-card-name {
+  font-weight: 550;
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playlist-card-meta {
+  margin-top: -5px;
+  color: var(--text-dim);
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playlist-card-badges {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.playlist-card-menu {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.playlist-card:hover .playlist-card-menu,
+.playlist-card-menu:focus-within {
+  opacity: 1;
+}
+
+.playlist-card-menu .btn--icon {
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+}
+
+.playlist-card-main:hover .playlist-card-name {
+  color: var(--accent);
+}

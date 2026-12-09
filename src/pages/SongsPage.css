@@ -1,0 +1,47 @@
+.songs-header {
+  align-items: center;
+}
+
+.songs-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.songs-modes {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.songs-mode {
+  padding: 7px 14px;
+  font-size: 13px;
+  color: var(--text-dim);
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.songs-mode:hover {
+  color: var(--text);
+}
+
+.songs-mode[aria-pressed='true'] {
+  background: var(--bg-active);
+  color: var(--text);
+  font-weight: 550;
+}
+
+.songs-hint {
+  margin: -8px 0 14px;
+}
+
+.songs-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}

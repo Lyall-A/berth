@@ -1,0 +1,112 @@
+.queue-hint {
+  padding: 8px 16px 0;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 10px 10px 16px;
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--radius-sm);
+  cursor: grab;
+}
+
+.queue-item:active {
+  cursor: grabbing;
+}
+
+.queue-item:hover {
+  background: var(--bg-hover);
+}
+
+.queue-item--current {
+  background: var(--accent-soft);
+}
+
+.queue-item-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'title duration'
+    'artist duration';
+  column-gap: 8px;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 7px 8px;
+  text-align: left;
+  color: inherit;
+}
+
+.queue-item--current .queue-item-title {
+  color: var(--accent);
+}
+
+.queue-item-title {
+  grid-area: title;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+}
+
+.queue-item-artist {
+  grid-area: artist;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.queue-item-duration {
+  grid-area: duration;
+  font-size: 12px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.queue-item-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 4px;
+  border-radius: 50%;
+  color: var(--text-faint);
+  opacity: 0;
+  transition: opacity 0.12s, background 0.12s, color 0.12s;
+}
+
+.queue-item:hover .queue-item-remove,
+.queue-item-remove:focus-visible {
+  opacity: 1;
+}
+
+.queue-item-remove:hover {
+  background: var(--bg-active);
+  color: var(--danger);
+}
+
+.queue-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}

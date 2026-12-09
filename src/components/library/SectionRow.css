@@ -1,0 +1,22 @@
+.section-row {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 2px 2px 10px;
+  scroll-snap-type: x proximity;
+}
+
+.section-row > * {
+  flex: 0 0 172px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 760px) {
+  .section-row {
+    gap: 14px;
+  }
+
+  .section-row > * {
+    flex-basis: 148px;
+  }
+}

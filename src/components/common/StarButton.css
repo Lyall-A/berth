@@ -1,0 +1,23 @@
+.star-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.star-button:hover {
+  color: var(--text-dim);
+}
+
+.star-button--on {
+  color: var(--star);
+}
+
+.star-button--on:hover {
+  color: var(--star);
+}

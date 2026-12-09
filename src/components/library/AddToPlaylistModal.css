@@ -1,0 +1,63 @@
+.add-playlist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.add-playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  color: var(--text);
+}
+
+.add-playlist-item:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.add-playlist-item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.add-playlist-item svg {
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.add-playlist-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.add-playlist-tag {
+  font-size: 11px;
+  color: var(--text-faint);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 8px;
+  flex-shrink: 0;
+}
+
+.add-playlist-count {
+  font-size: 12px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.add-playlist-new {
+  margin-top: 12px;
+}

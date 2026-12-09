@@ -1,0 +1,21 @@
+.rating-stars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.rating-star {
+  display: inline-flex;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.rating-star:hover {
+  color: var(--star);
+}
+
+.rating-star--on {
+  color: var(--star);
+}
