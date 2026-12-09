@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { createAudioEngine, type AudioEngineHandle } from '../audio/engine'
 import { streamUrl } from '../api/client'
 import { getExtensions } from '../api/extensions'
-import { scrobble } from '../api/navidrome'
+import { notifyNowPlaying, scrobble } from '../api/navidrome'
 import { shuffle } from '../utils/shuffle'
 import i18n from '../i18n'
 import { useAuthStore } from './auth'
@@ -46,6 +46,7 @@ interface PlayerState {
   setVolume: (volume: number) => void
   toggleMute: () => void
   setSpeed: (rate: number) => void
+  setPreservePitch: (preserve: boolean) => void
   cycleRepeat: () => void
   toggleShuffle: () => void
   addToQueue: (song: Song) => void
@@ -57,6 +58,8 @@ interface PlayerState {
 
 /** Id of the song already scrobbled for the current load. */
 let scrobbledSongId: string | null = null
+/** Id of the song already reported as "now playing" for the current load. */
+let nowPlayingSongId: string | null = null
 
 function maybeScrobble(position: number): void {
   const { current, duration } = usePlayerStore.getState()
@@ -66,6 +69,16 @@ function maybeScrobble(position: number): void {
   scrobbledSongId = current.id
   const config = useAuthStore.getState().config
   if (config) void scrobble(config, current.id).catch(() => {})
+}
+
+/** Tell the server playback started, so scrobbler integrations can send a
+ * Last.fm "now playing" event (once per track). */
+function maybeNotifyNowPlaying(): void {
+  const { current } = usePlayerStore.getState()
+  if (!current || nowPlayingSongId === current.id) return
+  nowPlayingSongId = current.id
+  const config = useAuthStore.getState().config
+  if (config) void notifyNowPlaying(config, current.id).catch(() => {})
 }
 
 const engine: AudioEngineHandle = createAudioEngine({
@@ -85,7 +98,10 @@ const engine: AudioEngineHandle = createAudioEngine({
     }
     usePlayerStore.getState().next()
   },
-  onPlayingChange: (playing) => usePlayerStore.setState({ playing }),
+  onPlayingChange: (playing) => {
+    usePlayerStore.setState({ playing })
+    if (playing) maybeNotifyNowPlaying()
+  },
   onLoadingChange: (buffering) => usePlayerStore.setState({ buffering }),
   onError: (message) => {
     usePlayerStore.setState({
@@ -106,8 +122,10 @@ function loadCurrent(autoplay: boolean): void {
   const config = useAuthStore.getState().config
   if (!song || !config) return
   scrobbledSongId = null
+  nowPlayingSongId = null
   const settings = useSettingsStore.getState()
   engine.setRate(settings.speed)
+  engine.setPreservesPitch(settings.preservePitch)
   // `settings.volume` tracks mute state (toggleMute sets it to 0 and restores).
   engine.setVolume(settings.volume)
   engine.load(streamUrl(config, song.id, settings.quality), { autoplay })
@@ -265,6 +283,11 @@ export const usePlayerStore = create<PlayerState>()((set, get) => ({
     useSettingsStore.getState().setSpeed(rate)
   },
 
+  setPreservePitch: (preserve) => {
+    engine.setPreservesPitch(preserve)
+    useSettingsStore.getState().setPreservePitch(preserve)
+  },
+
   cycleRepeat: () => {
     const order: RepeatMode[] = ['off', 'all', 'one']
     const next = order[(order.indexOf(get().repeat) + 1) % order.length]
@@ -366,6 +389,7 @@ export const usePlayerStore = create<PlayerState>()((set, get) => ({
     engine.pause()
     engine.element.removeAttribute('src')
     scrobbledSongId = null
+    nowPlayingSongId = null
     set({
       queue: [],
       originalQueue: [],

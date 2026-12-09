@@ -23,10 +23,13 @@ interface SettingsState {
   /** 0..1 */
   volume: number
   speed: number
+  /** Keep the original pitch when playback speed differs from 1×. */
+  preservePitch: boolean
   setTheme: (theme: 'dark' | 'light') => void
   setQuality: (quality: QualitySetting) => void
   setVolume: (volume: number) => void
   setSpeed: (speed: number) => void
+  setPreservePitch: (preserve: boolean) => void
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -36,10 +39,12 @@ export const useSettingsStore = create<SettingsState>()(
       quality: { id: 'original' },
       volume: 0.8,
       speed: 1,
+      preservePitch: true,
       setTheme: (theme) => set({ theme }),
       setQuality: (quality) => set({ quality }),
       setVolume: (volume) => set({ volume: Math.min(1, Math.max(0, volume)) }),
       setSpeed: (speed) => set({ speed }),
+      setPreservePitch: (preserve) => set({ preservePitch: preserve }),
     }),
     { name: 'berth.settings' },
   ),

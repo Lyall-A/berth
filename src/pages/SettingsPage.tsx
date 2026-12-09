@@ -55,12 +55,16 @@ export function SettingsPage(): JSX.Element {
   const serverInfo = useAuthStore((state) => state.serverInfo)
   const disconnect = useAuthStore((state) => state.disconnect)
   const clearQueue = usePlayerStore((state) => state.clearQueue)
+  // Speed and pitch go through the player store so changes apply to the
+  // running playback immediately, not just on the next track.
+  const setSpeed = usePlayerStore((state) => state.setSpeed)
+  const setPreservePitch = usePlayerStore((state) => state.setPreservePitch)
   const theme = useSettingsStore((state) => state.theme)
   const setTheme = useSettingsStore((state) => state.setTheme)
   const quality = useSettingsStore((state) => state.quality)
   const setQuality = useSettingsStore((state) => state.setQuality)
   const speed = useSettingsStore((state) => state.speed)
-  const setSpeed = useSettingsStore((state) => state.setSpeed)
+  const preservePitch = useSettingsStore((state) => state.preservePitch)
   const [confirmLogout, setConfirmLogout] = useState(false)
 
   const extensions = getExtensions()
@@ -151,6 +155,19 @@ export function SettingsPage(): JSX.Element {
             ))}
           </select>
         </div>
+        <div className="settings-row">
+          <label className="settings-label" htmlFor="settings-preserve-pitch">
+            {t('settings.preservePitch')}
+          </label>
+          <input
+            id="settings-preserve-pitch"
+            type="checkbox"
+            className="settings-checkbox"
+            checked={preservePitch}
+            onChange={(event) => setPreservePitch(event.target.checked)}
+          />
+        </div>
+        <p className="muted-sm settings-hint">{t('settings.preservePitchHint')}</p>
       </section>
 
       <section className="settings-section">

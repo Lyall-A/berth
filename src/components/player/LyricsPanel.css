@@ -58,9 +58,12 @@
   color: var(--text);
 }
 
+/* The line the playback position is currently on; tinted so it stands out
+   even in a dense block of lyrics. */
 .lyrics-line--active {
   color: var(--accent);
   font-weight: 550;
+  background: var(--accent-soft);
 }
 
 .lyrics-plain p {

@@ -21,23 +21,46 @@ export interface AudioEngineHandle {
   seek(seconds: number): void
   setVolume(volume: number): void
   setRate(rate: number): void
+  setPreservesPitch(preserve: boolean): void
   /** Whether the browser can seek within the current source. */
   canSeek(): boolean
   readonly position: number
   readonly duration: number
 }
 
+/**
+ * `preservesPitch` is standard, but Safari and older Firefox only honour the
+ * vendor-prefixed spellings.
+ */
+interface PitchAwareMedia extends HTMLAudioElement {
+  webkitPreservesPitch?: boolean
+  mozPreservesPitch?: boolean
+}
+
 export function createAudioEngine(events: AudioEngineEvents): AudioEngineHandle {
-  const element = new Audio()
+  const element = new Audio() as PitchAwareMedia
   element.preload = 'auto'
+
+  // The browser may reset playbackRate and pitch preservation when the
+  // source changes, so keep the desired values and re-apply them per load.
+  let desiredRate = 1
+  let preservePitch = true
 
   let pendingStart = 0
   let lastError = ''
+
+  function applyPlaybackSettings(): void {
+    element.playbackRate = desiredRate
+    element.preservesPitch = preservePitch
+    element.webkitPreservesPitch = preservePitch
+    element.mozPreservesPitch = preservePitch
+  }
 
   element.addEventListener('timeupdate', () => {
     events.onPosition(element.currentTime)
   })
   element.addEventListener('loadedmetadata', () => {
+    applyPlaybackSettings()
     events.onDuration(element.duration)
     if (pendingStart > 0) {
       element.currentTime = Math.min(pendingStart, element.duration || pendingStart)
@@ -85,6 +108,7 @@ export function createAudioEngine(events: AudioEngineEvents): AudioEngineHandle 
       pendingStart = options?.startAt ?? 0
       lastError = ''
       element.src = url
+      applyPlaybackSettings()
       element.load()
       if (options?.autoplay) {
         void element.play().catch(() => {
@@ -120,7 +144,12 @@ export function createAudioEngine(events: AudioEngineEvents): AudioEngineHandle 
       element.volume = Math.min(1, Math.max(0, volume))
     },
     setRate(rate) {
-      element.playbackRate = rate
+      desiredRate = rate
+      applyPlaybackSettings()
+    },
+    setPreservesPitch(preserve) {
+      preservePitch = preserve
+      applyPlaybackSettings()
     },
     canSeek() {
       // Transcoded streams without byte-range support report an empty

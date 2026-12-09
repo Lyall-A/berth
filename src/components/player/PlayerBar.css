@@ -122,6 +122,12 @@ a.player-bar-title:hover {
   gap: 4px;
 }
 
+/* The speed trigger carries a text label, so it gets the regular rounded
+   button shape rather than the circular `btn--icon` variant. */
+.player-bar-speed-btn {
+  padding: 7px 11px;
+}
+
 .player-bar-speed {
   display: inline-flex;
   align-items: center;

@@ -191,6 +191,8 @@
     "qualityHint": "Transcoding happens on the server. Original quality streams the file as-is.",
     "playback": "Playback",
     "defaultSpeed": "Default playback speed",
+    "preservePitch": "Preserve pitch",
+    "preservePitchHint": "Keep the original pitch when the playback speed is changed.",
     "server": "Server",
     "serverUrl": "Server",
     "serverVersion": "Server version",

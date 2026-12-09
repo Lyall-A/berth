@@ -18,10 +18,10 @@ Berth is deliberately understated: a dark, flat interface, no glow, no drama. Ju
 
 - Persistent player bar with queue and progress, seekable on any format the server can transcode
 - Queue panel with drag-to-reorder, click-to-play, and clear
-- Synced lyrics panel with per-line click-to-seek, plus plain lyrics fallback; multi-language lyrics via the OpenSubsonic `songLyrics` extension when the server supports it
-- Playback speed control (0.5×–2×)
+- Synced lyrics panel that highlights the current line as playback advances, with per-line click-to-seek and plain lyrics fallback; multi-language lyrics via the OpenSubsonic `songLyrics` extension when the server supports it
+- Playback speed control (0.5×–2×) with optional pitch preservation
 - Stream quality selection (original, MP3, or Opus at various bitrates)
-- Shuffle and repeat (all / one), scrobbles submitted automatically at the 50%/240 s mark
+- Shuffle and repeat (all / one); Last.fm now-playing events and completed scrobbles submitted automatically (scrobbles at the 50%/240 s mark)
 - Media Session integration: lock-screen and OS-level playback controls
 
 **Playlists**

@@ -255,3 +255,12 @@ export async function getTopSongs(
 export async function scrobble(config: ServerConfig, id: string): Promise<void> {
   await request(config, 'scrobble', { id, submission: true })
 }
+
+/**
+ * Notify the server a track has started playing (`scrobble` with
+ * `submission: false`), which scrobbler integrations forward as a
+ * Last.fm "now playing" event.
+ */
+export async function notifyNowPlaying(config: ServerConfig, id: string): Promise<void> {
+  await request(config, 'scrobble', { id, submission: false })
+}

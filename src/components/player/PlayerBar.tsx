@@ -171,6 +171,7 @@ export function PlayerBar(): JSX.Element {
       <div className="player-bar-right">
         <Menu
           ariaLabel={t('player.speed')}
+          triggerClassName="btn player-bar-speed-btn"
           items={SPEED_OPTIONS.map((option) => ({
             label: `${option}×`,
             onSelect: () => setSpeed(option),

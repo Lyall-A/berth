@@ -1,4 +1,7 @@
 .sidebar {
+  /* Explicitly placed in the shell's `sidebar` grid area; without this the
+     element auto-places into row 1 only, leaving the player row empty. */
+  grid-area: sidebar;
   display: flex;
   flex-direction: column;
   gap: 16px;
