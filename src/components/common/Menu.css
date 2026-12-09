@@ -15,6 +15,11 @@
   box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
 }
 
+.menu-list--up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
 .menu-list--right {
   right: 0;
 }

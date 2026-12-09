@@ -120,6 +120,7 @@
     "mute": "Mute",
     "unmute": "Unmute",
     "speed": "Playback speed",
+    "resetSpeed": "Reset to 1×",
     "lyrics": "Lyrics",
     "queue": "Queue",
     "nothingPlaying": "Nothing playing",

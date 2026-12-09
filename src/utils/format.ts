@@ -28,6 +28,12 @@ export function formatDuration(totalSeconds: number, t: Translate): string {
   return `${t('common.hour', { count: hours })} ${t('common.minute', { count: minutes })}`
 }
 
+/** "1×", "1.25×", "0.5×" — playback rate labels, trailing zeros trimmed. */
+export function formatSpeed(rate: number): string {
+  const trimmed = Number(rate.toFixed(2)).toString()
+  return `${trimmed}×`
+}
+
 /** Compact number for play counts etc. */
 export function formatCount(value: number | undefined): string {
   if (!value) return '0'

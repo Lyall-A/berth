@@ -46,6 +46,24 @@
   cursor: pointer;
 }
 
+.settings-speed {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.settings-speed-input {
+  flex: 1;
+  max-width: 280px;
+}
+
+.settings-speed-value {
+  min-width: 44px;
+  color: var(--text-dim);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
 .settings-extensions {
   display: flex;
   flex-wrap: wrap;

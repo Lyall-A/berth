@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type JSX, type ReactNode } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type JSX,
+  type ReactNode,
+} from 'react'
 import './Menu.css'
 
 export interface MenuItem {
@@ -30,7 +37,21 @@ export function Menu({
   ariaLabel,
 }: MenuProps): JSX.Element {
   const [open, setOpen] = useState(false)
+  const [flipUp, setFlipUp] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+
+  // Open upward when the menu would overflow the bottom of the viewport and
+  // there is more room above it. Measured against the rendered list, before
+  // paint; a stale value from a previous opening is corrected the same way.
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (!open || !list) return
+    const rect = list.getBoundingClientRect()
+    const flip = rect.bottom > window.innerHeight && rect.top > list.offsetHeight
+    // oxlint-disable-next-line react/set-state-in-effect
+    setFlipUp(flip)
+  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -65,7 +86,8 @@ export function Menu({
       </button>
       {open && (
         <div
-          className={`menu-list menu-list--${align}`}
+          ref={listRef}
+          className={`menu-list menu-list--${align}${flipUp ? ' menu-list--up' : ''}`}
           role="menu"
           onKeyDown={(event) => {
             if (event.key === 'Escape') setOpen(false)

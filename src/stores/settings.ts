@@ -2,7 +2,10 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { QualitySetting } from '../api/types'
 
-export const SPEED_OPTIONS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2] as const
+/** Slider bounds for the playback speed control. */
+export const SPEED_MIN = 0.5
+export const SPEED_MAX = 2
+export const SPEED_STEP = 0.05
 
 /** Quality choices offered in Settings; maps to `stream` parameters. */
 export const QUALITY_OPTIONS: readonly QualitySetting[] = [

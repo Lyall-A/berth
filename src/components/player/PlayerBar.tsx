@@ -2,7 +2,6 @@ import { useState, type JSX } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
-  Gauge,
   ListOrdered,
   Pause,
   Play,
@@ -17,11 +16,10 @@ import {
   VolumeX,
 } from 'lucide-react'
 import { CoverArt } from '../common/CoverArt'
-import { Menu } from '../common/Menu'
-import { SPEED_OPTIONS, useSettingsStore } from '../../stores/settings'
+import { SPEED_MAX, SPEED_MIN, SPEED_STEP, useSettingsStore } from '../../stores/settings'
 import { usePlayerStore } from '../../stores/player'
 import { useUiStore } from '../../stores/ui'
-import { formatTime } from '../../utils/format'
+import { formatSpeed, formatTime } from '../../utils/format'
 import './PlayerBar.css'
 
 /** Bottom playback bar: transport controls, seek and volume. */
@@ -169,20 +167,33 @@ export function PlayerBar(): JSX.Element {
       </div>
 
       <div className="player-bar-right">
-        <Menu
-          ariaLabel={t('player.speed')}
-          triggerClassName="btn player-bar-speed-btn"
-          items={SPEED_OPTIONS.map((option) => ({
-            label: `${option}×`,
-            onSelect: () => setSpeed(option),
-          }))}
-          trigger={
-            <span className={speed !== 1 ? 'player-bar-speed player-bar-speed--on' : 'player-bar-speed'}>
-              <Gauge size={17} strokeWidth={1.75} aria-hidden="true" />
-              <span>{speed}×</span>
-            </span>
-          }
-        />
+        <div className="player-bar-speed">
+          <input
+            type="range"
+            className="player-bar-speed-input"
+            min={SPEED_MIN}
+            max={SPEED_MAX}
+            step={SPEED_STEP}
+            value={speed}
+            onChange={(event) => setSpeed(Number(event.target.value))}
+            aria-label={t('player.speed')}
+            title={t('player.speed')}
+          />
+          <button
+            type="button"
+            className={
+              speed !== 1
+                ? 'player-bar-speed-value player-bar-speed-value--on'
+                : 'player-bar-speed-value'
+            }
+            onClick={() => setSpeed(1)}
+            disabled={speed === 1}
+            aria-label={t('player.resetSpeed')}
+            title={t('player.resetSpeed')}
+          >
+            {formatSpeed(speed)}
+          </button>
+        </div>
         <button
           type="button"
           className={lyricsOpen ? 'btn btn--icon player-bar-toggle--on' : 'btn btn--icon'}

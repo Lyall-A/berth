@@ -122,23 +122,38 @@ a.player-bar-title:hover {
   gap: 4px;
 }
 
-/* The speed trigger carries a text label, so it gets the regular rounded
-   button shape rather than the circular `btn--icon` variant. */
-.player-bar-speed-btn {
-  padding: 7px 11px;
-}
-
 .player-bar-speed {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
+}
+
+.player-bar-speed-input {
+  width: 88px;
+}
+
+/* Clicking the value resets the speed to 1×; it only looks interactive
+   while the rate differs from normal. */
+.player-bar-speed-value {
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
   font-size: 12.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  cursor: default;
 }
 
-.player-bar-speed--on {
+.player-bar-speed-value--on {
   color: var(--accent);
+  cursor: pointer;
+}
+
+.player-bar-speed-value--on:hover {
+  background: var(--bg-hover);
 }
 
 .player-bar-volume {

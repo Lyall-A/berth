@@ -10,9 +10,12 @@ import { useAuthStore } from '../stores/auth'
 import { usePlayerStore } from '../stores/player'
 import {
   QUALITY_OPTIONS,
-  SPEED_OPTIONS,
+  SPEED_MAX,
+  SPEED_MIN,
+  SPEED_STEP,
   useSettingsStore,
 } from '../stores/settings'
+import { formatSpeed } from '../utils/format'
 import './SettingsPage.css'
 
 const UNKNOWN = '—'
@@ -142,18 +145,19 @@ export function SettingsPage(): JSX.Element {
           <label className="settings-label" htmlFor="settings-speed">
             {t('settings.defaultSpeed')}
           </label>
-          <select
-            id="settings-speed"
-            className="select"
-            value={speed}
-            onChange={(event) => setSpeed(Number(event.target.value))}
-          >
-            {SPEED_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}×
-              </option>
-            ))}
-          </select>
+          <div className="settings-speed">
+            <input
+              id="settings-speed"
+              type="range"
+              className="settings-speed-input"
+              min={SPEED_MIN}
+              max={SPEED_MAX}
+              step={SPEED_STEP}
+              value={speed}
+              onChange={(event) => setSpeed(Number(event.target.value))}
+            />
+            <span className="settings-speed-value">{formatSpeed(speed)}</span>
+          </div>
         </div>
         <div className="settings-row">
           <label className="settings-label" htmlFor="settings-preserve-pitch">
