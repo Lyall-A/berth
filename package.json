@@ -1,5 +1,6 @@
 {
   "name": "berth",
+  "description": "A lightweight web music player for Navidrome, built on the Subsonic/OpenSubsonic API.",
   "private": true,
   "version": "0.0.0",
   "type": "module",
